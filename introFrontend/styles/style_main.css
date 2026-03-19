@@ -1,0 +1,16 @@
+body{
+    background: #ac1b2c;
+    margin: 0;   
+}
+
+li{
+    color: whitesmoke;
+}
+
+ul{
+    /* Se heredan a las etiquetas dentro */
+    color: bisque;
+}
+
+
+
