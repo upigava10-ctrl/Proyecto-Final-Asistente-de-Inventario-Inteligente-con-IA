@@ -1,0 +1,143 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    border: 0;
+}
+html{
+    font-family:'Courier New', Courier, monospace;
+    width: 100dvw;
+
+}
+body{
+    background: rgb(48, 48, 149);
+}
+header{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 25dvh;
+    padding-bottom: 10px;
+
+}
+#title1{
+    color: darkgoldenrod;
+}
+#logo{
+    height: 10dvh;
+}
+
+.btn{
+    background: aquamarine;
+    color: rebeccapurple;
+    width: 200px;
+    height: 50px;
+    border: none;
+    border-radius: 20pt;
+    transition: 200ms;
+
+}
+
+#btn1-submit:hover, #btn2-submit:hover{
+    color: aquamarine;
+    background: rebeccapurple;
+    cursor: pointer;
+    border-radius: 10pt;
+    transform: scale(1.2);
+
+
+}
+h2{
+    color: goldenrod;
+    text-align: center;
+}
+
+input{
+    color: grey;
+    background: none;
+    border-radius: 5pt;
+    margin: 20px;
+    padding: 5px;
+    text-align: center;
+
+}
+
+.PokeContainer>div{
+    background: black;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: space-around;
+    align-items: center;
+
+}
+
+.container{
+    display: flex;
+    flex-direction: row;
+}
+
+#imgPokemon, #imgPokemonRival{
+    height: 30dvh;
+    animation: mover 5s infinite;
+}
+#stat1, #stat11{
+    background: rgb(115, 167, 37);
+    padding: 10px;
+}
+
+#stat2, #stat22{
+    background: rgb(169, 55, 55);
+    padding: 10px;
+}
+
+#stat3, #stat33{
+    background: skyblue;
+    padding: 10px;
+}
+#stat4, #stat44{
+    background: lightseagreen;
+    padding: 10px;
+}
+
+/* APARTIR DE 600 SE APLICAN LOS SIGUIENTES CAMBIOS */
+@media(min-width: 600px){
+    section>div{
+        display: flex;
+        flex-wrap:row;
+        justify-content: center;
+    };
+    .container{
+        display: flex;
+        flex-direction: row;
+        width: 50dvw;
+    }
+    #stat1, #stat11{
+        flex: 1 1 100%;
+    }
+    #stat2, #stat22{
+        flex: 1 1 100%;
+    }
+    #stat3, #stat33{
+        flex: 1 1 100%;
+    }
+    #stat4, #stat44{
+        flex: 1 1 100%;
+    }
+
+}
+
+@keyframes mover {
+    0%{
+        transform: translateY(5px);
+    }
+    50%{
+        transform: scale(1.15);
+   }
+    100%{
+        transform: translateY(5px);
+
+    }
+}
+
