@@ -33,7 +33,7 @@ const elegirMiPokemon= ()=>{
 
     axios.get(`https://pokeapi.co/api/v2/pokemon/${numPoke}`)
     .then((response)=>{
-        console.log(response.data);
+        //console.log(response.data);
         // console.log(response.data.sprites.back_default);
         // console.log(response.data.stats[0].base_stat);
         // console.log(response.data.stats[0].stat.name);//vida
@@ -62,7 +62,7 @@ const elegirMiPokemon= ()=>{
         stat3.textContent=`Defensa ${infoPoke.stats.defense}`;
         stat4.textContent=`Velocidad ${infoPoke.stats.speed}`;     
 
-        return infoPoke
+        return infoPoke.stats
 
     })
     .catch((error)=>{
@@ -96,7 +96,7 @@ const randomPoke= ()=>{
             stat33.textContent=`Defensa ${infoPokeRiv.stats.defense}`;
             stat44.textContent=`Velocidad ${infoPokeRiv.stats.speed}`;
             
-            return infoPokeRiv
+            return infoPokeRiv.stats
 
         })
             .catch((error)=>{
@@ -105,14 +105,8 @@ const randomPoke= ()=>{
 }
 
 
-const combate= (action1, action2)=>{
-    
-    if(action1.status.hp){
-        console.log(action1.status.hp)
-    }
-        
-
-    if (action1.stats.speed > action2.stats.speed) {
+const combate= (poke1, poke2)=>{
+    if (poke1.speed > poke2.speed) {
         console.log('mi poke comienza batalla')
     } else {
         console.log('poke rival comienza batalla')
@@ -120,6 +114,6 @@ const combate= (action1, action2)=>{
 }
 
 
-const poke1= btn1.addEventListener('click', elegirMiPokemon);
-const poke2 =btn2.addEventListener('click', randomPoke);
-btn3.addEventListener('click', combate(poke1,poke2));
+btn1.addEventListener('click', elegirMiPokemon);
+btn2.addEventListener('click', randomPoke);
+btn3.addEventListener('click', ()=>{combate(infoPoke.stats,infoPokeRiv.stats)});

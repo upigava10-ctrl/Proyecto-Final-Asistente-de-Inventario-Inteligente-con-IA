@@ -4,115 +4,136 @@
     border: 0;
 }
 html{
-    font-family:'Courier New', Courier, monospace;
+    font-family: 'Bitcount Prop Single';
     width: 100dvw;
-
+    font-size: 62.5%;
 }
 body{
-    background: rgb(48, 48, 149);
-}
-header{
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-content: space-around;
     align-items: center;
-    height: 25dvh;
-    padding-bottom: 10px;
-
+    text-align: center;
+    background: rgb(48, 48, 149);
+    font-size: 1.9rem;
 }
+section{
+    width: 100dvw;
+}
+header{
+    height: 25dvh;
+    padding-bottom: 10px; 
+}
+
 #title1{
     color: darkgoldenrod;
+    font-family: 'Bitcount';
+    font-size: 6rem;
 }
+h2{
+    color: goldenrod;
+    text-align: center;
+    font-size: 4rem;
+    
+}
+h2::first-letter{
+    text-transform: capitalize;
+}
+
 #logo{
     height: 10dvh;
 }
 
 .btn{
-    background: aquamarine;
-    color: rebeccapurple;
+    background: rgb(93, 18, 103);
+    color: rgb(227, 255, 127);
     width: 200px;
     height: 50px;
+    margin: 10px;
     border: none;
     border-radius: 20pt;
     transition: 200ms;
-
+    font-family: 'Bitcount'; 
+    font-size: 1.8rem;
+   
+    
 }
 
-#btn1-submit:hover, #btn2-submit:hover{
-    color: aquamarine;
-    background: rebeccapurple;
+.btn:hover{
+    background: rgb(227, 255, 127);
+    color: rgb(93, 18, 103);
     cursor: pointer;
     border-radius: 10pt;
     transform: scale(1.2);
 
 
 }
-h2{
-    color: goldenrod;
-    text-align: center;
-}
 
 input{
     color: grey;
-    background: none;
-    border-radius: 5pt;
-    margin: 20px;
-    padding: 5px;
+    background: aliceblue;
+    font-family: monospace;
+    font-size: 1.4rem;
     text-align: center;
-
+    border-radius: 10pt;
+    padding: 5px;
 }
 
-.PokeContainer>div{
-    background: black;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-content: space-around;
-    align-items: center;
-
-}
 
 .container{
     display: flex;
     flex-direction: row;
+    justify-content: space-around;
 }
 
 #imgPokemon, #imgPokemonRival{
     height: 30dvh;
+
     animation: mover 5s infinite;
 }
+.stadist{
+    border-radius: 10pt;
+    padding: 5px;
+}
+
 #stat1, #stat11{
     background: rgb(115, 167, 37);
-    padding: 10px;
 }
 
 #stat2, #stat22{
     background: rgb(169, 55, 55);
-    padding: 10px;
 }
 
 #stat3, #stat33{
     background: skyblue;
-    padding: 10px;
 }
 #stat4, #stat44{
     background: lightseagreen;
-    padding: 10px;
 }
 
 /* APARTIR DE 600 SE APLICAN LOS SIGUIENTES CAMBIOS */
 @media(min-width: 600px){
-    section>div{
-        display: flex;
-        flex-wrap:row;
-        justify-content: center;
-    };
-    .container{
+    #interactive{
         display: flex;
         flex-direction: row;
+        justify-content: center;
+        gap: 1rem;
+    }
+    section{
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
         width: 50dvw;
     }
+    .container{
+        justify-content: center;
+        flex-direction: row;
+        width: 50vw;
+        margin: 5px;
+    }
+    
+
     #stat1, #stat11{
         flex: 1 1 100%;
     }
@@ -127,6 +148,7 @@ input{
     }
 
 }
+
 
 @keyframes mover {
     0%{

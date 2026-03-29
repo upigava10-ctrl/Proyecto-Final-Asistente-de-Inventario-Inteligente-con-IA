@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="./style/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&family=Bitcount:wght@100..900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/axios@1.13.6/dist/axios.min.js"></script>
 
 </head>
@@ -13,52 +14,57 @@
         <h1 id="title1">Jueguito</h1>
         <img id="logo" src="http://www.freepnglogos.com/uploads/pokemon-logo-text-png-7.png" alt="">
     </header>
-    <section>
-        
-        <div class="container">
-            <aside id="stat1">Vida</aside>
-            <main id="stat2">Ataque</main>
-            <div id="stat3">Defensa</div>
-            <aside id="stat4">Velocidad</aside>
-        </div>
-        <div id="pC1" class="PokeContainer">
-            <div>
-                <button id="btn1-submit" class="btn">Elegir Pokemon</button>
-                <input id="inputPokemonPropio" type="number">
+    <div id="interactive">
+        <section id="pC1">
+            <div class="container">
+                <p  id="stat1" class="stadist">Vida</p>
+                <p id="stat2" class="stadist">Ataque</p>
+                <p id="stat3" class="stadist">Defensa</p>
+                <p  id="stat4" class="stadist">Velocidad</p>
             </div>
-            <div>
-                <img id="imgPokemon" src="" alt="">
-            </div>
-        </div>
-    </section>
-    <div>
-            <h2 id="namePoke1"></h2>
-    </div>
-    <section>
-        <div id="pC2" class="PokeContainer">
-            <div>
-                <button id="btn2-submit" class="btn">Pokemon Rival</button>
-                <div id="space"></div>
-            </div>
-            <div>
-                <img id="imgPokemonRival" src="" alt="">
-            </div>
-        </div>
-        
-        <div class="container">
-            <aside id="stat11">Vida</aside>
-            <main id="stat22">Ataque</main>
-            <div id="stat33">Defensa</div>
-            <aside id="stat44">Velocidad</aside>
-        </div>
-        
-    </section>
-    <div>
-        <h2 id="namePoke2"></h2>
-    </div>
-    
-    <button id="btn3-submit" class="btn">Combate</button>
 
+            <div class="PokeContainer">
+                <div>
+                    <button id="btn1-submit" class="btn">Elegir Pokemon</button>
+                    <input id="inputPokemonPropio" type="number">
+                </div>
+                <div>
+                    <img id="imgPokemon" src="" alt="">
+                </div>
+                <div>
+                    <h2 id="namePoke1"></h2>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="pC2">
+            <div  class="PokeContainer">
+                <div>
+                    <button id="btn2-submit" class="btn">Pokemon Rival</button>
+                    <div id="space"></div>
+                </div>
+                <div>
+                    <img id="imgPokemonRival" src="" alt="">
+                </div>
+            </div>
+
+            <div>
+                <h2 id="namePoke2"></h2>
+            </div>
+            
+            <div class="container">
+                <p  id="stat11" class="stadist">Vida</p>
+                <p id="stat22" class="stadist">Ataque</p>
+                <p id="stat33" class="stadist">Defensa</p>
+                <p  id="stat44" class="stadist">Velocidad</p>
+            </div>
+        </section>
+    </div>
+
+    <div>
+    <button id="btn3-submit" class="btn">Combate</button>
+    </div>
     
     <script src="./pokeapi.js"></script>
 
