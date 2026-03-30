@@ -4,8 +4,7 @@ const btn2=document.querySelector('#btn2-submit');
 const btn3=document.querySelector('#btn3-submit');
 const imgPokemon=document.querySelector('#imgPokemon');
 const imgPokeRival=document.querySelector('#imgPokemonRival');
-const pokeContainer1=document.querySelector('#pC1');
-const pokeContainer2=document.querySelector('#pC2');
+
 
 const namePoke1=document.querySelector('#namePoke1');
 const namePoke2=document.querySelector('#namePoke2');
@@ -26,6 +25,8 @@ const stat44=document.querySelector('#stat44');
 const infoPoke={};
 const infoPokeRiv={};
 
+let pokeInit=null;
+let pokeSecond=null;
 
 const elegirMiPokemon= ()=>{
     const numPoke=inputPokepropio.value
@@ -103,34 +104,53 @@ const randomPoke= ()=>{
         })
 }
 
-let pokeInit=null;
-let pokeSecond=null;
+const logCombate = (mensaje) => {
+    const combateSec=document.querySelector('#combate');
+
+    const infoCombate=document.createElement('p');
+    infoCombate.classList.add('log')
+    infoCombate.textContent = mensaje;
+
+    combateSec.appendChild(infoCombate);
+};
+const limpiarLog = () => {
+    const infoPoke = document.querySelectorAll('.log');
+    infoPoke.forEach(p => {
+        p.textContent="";        
+    });
+};
+
 
 const combate= (poke1, poke2)=>{
     if (poke1== null || poke2 ==null ) {
         alert('Error falta Pokemon para la pelea')
     }
     if (poke1.speed > poke2.speed) {
-        alert('Tu Pokemon comienza batalla');
-        pokeInit=poke1;
-        pokeSecond=poke2
+    alert('Tu Pokemon comienza batalla');
+    pokeInit={ ... poke1};
+    pokeSecond={... poke2};
     } else {
-        alert('Pokemon Rival comienza batalla');
-        pokeInit=poke2;
-        pokeSecond=poke1;
+    alert('Pokemon Rival comienza batalla');
+    pokeInit={... poke2};
+    pokeSecond={... poke1};
     }
-
+    
+    
     while (pokeInit.hp>0 && pokeSecond.hp> 0 ) {
         if (pokeInit.attack> pokeSecond.defense) {
             let realAttack=pokeInit.attack-pokeSecond.defense;
             pokeSecond.hp=pokeSecond.hp - realAttack;
             if (pokeSecond.hp <= 0) {
                 console.log(`${pokeSecond.name} muere en este golpe`)
+                logCombate(`${pokeSecond.name} muere en este golpe`)
             }else{
                 console.log(`${pokeSecond.name} recibe golpe y queda con ${pokeSecond.hp} de vida`);
+                logCombate(`${pokeSecond.name} recibe golpe y queda con ${pokeSecond.hp} de vida`);
+                
                 let pokeAux=pokeInit;
                 pokeInit=pokeSecond;
                 pokeSecond=pokeAux;
+
             }
         } if (pokeInit.attack< pokeSecond.defense) {
             console.log(`${pokeSecond.name} tiene bastante defensa`);
@@ -138,24 +158,38 @@ const combate= (poke1, poke2)=>{
             
             let realAttack=pokeInit.attack*.2;
             pokeSecond.hp=pokeSecond.hp - realAttack;
+            
+            logCombate(`${pokeSecond.name} tiene bastante defensa`);
+            logCombate(`${pokeInit.name} hace el 20% de daño`);
             if (pokeSecond.hp <= 0) {
                 console.log(`${pokeSecond.name} muere en este golpe`)
+                logCombate(`${pokeSecond.name} muere en este golpe`)
             }else{
                 console.log(`${pokeSecond.name} recibe golpe y queda con ${pokeSecond.hp} de vida`)
+                logCombate(`${pokeSecond.name} recibe golpe y queda con ${pokeSecond.hp} de vida`)
+                
                 let pokeAux=pokeInit;
                 pokeInit=pokeSecond;
                 pokeSecond=pokeAux;
+                
             }
         }if(pokeInit.attack == poke1.defense){
             console.log(`${pokeSecond.name} tiene bastante defensa`);
             console.log(`${pokeInit.name} hace el 10% de daño`);
+            logCombate(`${pokeSecond.name} tiene bastante defensa`);
+            logCombate(`${pokeInit.name} hace el 10% de daño`);
             
             let realAttack=pokeInit.attack*.1;
             pokeSecond.hp=pokeSecond.hp - realAttack;
+            
+            
             if (pokeSecond.hp <= 0) {
                 console.log(`${pokeSecond.name} muere en este golpe`)
+                logCombate(`${pokeSecond.name} muere en este golpe`)
             }else{
                 console.log(`${pokeSecond.name} recibe golpe y queda con ${pokeSecond.hp} de vida`)
+                logCombate(`${pokeSecond.name} recibe golpe y queda con ${pokeSecond.hp} de vida`)
+                
                 let pokeAux=pokeInit;
                 pokeInit=pokeSecond;
                 pokeSecond=pokeAux;
@@ -166,6 +200,7 @@ const combate= (poke1, poke2)=>{
 }
 
 
+
 btn1.addEventListener('click', elegirMiPokemon);
 btn2.addEventListener('click', randomPoke);
-btn3.addEventListener('click', ()=>{combate(infoPoke.stats,infoPokeRiv.stats)});
+btn3.addEventListener('click', ()=>{ limpiarLog(), combate(infoPoke.stats,infoPokeRiv.stats)});

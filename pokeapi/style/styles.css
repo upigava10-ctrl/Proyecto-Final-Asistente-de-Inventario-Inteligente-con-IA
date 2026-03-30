@@ -37,7 +37,7 @@ h2{
     font-size: 4rem;
     
 }
-h2::first-letter{
+h2::first-letter, p::first-letter{
     text-transform: capitalize;
 }
 
@@ -80,7 +80,13 @@ input{
     padding: 5px;
 }
 
+#combate{
+    background: rgb(203, 226, 247);
+    border-radius: 20px;
+    padding: 0px 20px 20px 20px;
+    margin: 20px;
 
+}
 .container{
     display: flex;
     flex-direction: row;
