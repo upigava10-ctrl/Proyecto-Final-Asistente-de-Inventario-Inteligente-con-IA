@@ -29,17 +29,14 @@ const infoPokeRiv={};
 
 const elegirMiPokemon= ()=>{
     const numPoke=inputPokepropio.value
-    console.log(numPoke);
+    if (numPoke<=0 | numPoke>1025) {
+        alert('Número de pokemon inválido')
+    } 
 
     axios.get(`https://pokeapi.co/api/v2/pokemon/${numPoke}`)
     .then((response)=>{
         //console.log(response.data);
         // console.log(response.data.sprites.back_default);
-        // console.log(response.data.stats[0].base_stat);
-        // console.log(response.data.stats[0].stat.name);//vida
-        // console.log(response.data.stats[1].stat.name);//ataque
-        // console.log(response.data.stats[2].stat.name);//defensa
-        // console.log(response.data.stats[5].stat.name);//velocidad
         if (response.data.sprites.back_default == null) {
             
             infoPoke.sprite = response.data.sprites.front_default;
@@ -52,6 +49,7 @@ const elegirMiPokemon= ()=>{
         namePoke1.textContent = response.data.species.name;
 
         infoPoke.stats = {
+            name: response.data.species.name,
             hp : response.data.stats[0].base_stat,
             attack : response.data.stats[1].base_stat,
             defense : response.data.stats[2].base_stat,
@@ -86,6 +84,7 @@ const randomPoke= ()=>{
             namePoke2.textContent = response.data.species.name;
             
             infoPokeRiv.stats = {
+                name:response.data.species.name,
                 hp : response.data.stats[0].base_stat,
                 attack: response.data.stats[1].base_stat,
                 defense : response.data.stats[2].base_stat,
@@ -104,13 +103,66 @@ const randomPoke= ()=>{
         })
 }
 
+let pokeInit=null;
+let pokeSecond=null;
 
 const combate= (poke1, poke2)=>{
+    if (poke1== null || poke2 ==null ) {
+        alert('Error falta Pokemon para la pelea')
+    }
     if (poke1.speed > poke2.speed) {
-        console.log('mi poke comienza batalla')
+        alert('Tu Pokemon comienza batalla');
+        pokeInit=poke1;
+        pokeSecond=poke2
     } else {
-        console.log('poke rival comienza batalla')
-}
+        alert('Pokemon Rival comienza batalla');
+        pokeInit=poke2;
+        pokeSecond=poke1;
+    }
+
+    while (pokeInit.hp>0 && pokeSecond.hp> 0 ) {
+        if (pokeInit.attack> pokeSecond.defense) {
+            let realAttack=pokeInit.attack-pokeSecond.defense;
+            pokeSecond.hp=pokeSecond.hp - realAttack;
+            if (pokeSecond.hp <= 0) {
+                console.log(`${pokeSecond.name} muere en este golpe`)
+            }else{
+                console.log(`${pokeSecond.name} recibe golpe y queda con ${pokeSecond.hp} de vida`);
+                let pokeAux=pokeInit;
+                pokeInit=pokeSecond;
+                pokeSecond=pokeAux;
+            }
+        } if (pokeInit.attack< pokeSecond.defense) {
+            console.log(`${pokeSecond.name} tiene bastante defensa`);
+            console.log(`${pokeInit.name} hace el 20% de daño`);
+            
+            let realAttack=pokeInit.attack*.2;
+            pokeSecond.hp=pokeSecond.hp - realAttack;
+            if (pokeSecond.hp <= 0) {
+                console.log(`${pokeSecond.name} muere en este golpe`)
+            }else{
+                console.log(`${pokeSecond.name} recibe golpe y queda con ${pokeSecond.hp} de vida`)
+                let pokeAux=pokeInit;
+                pokeInit=pokeSecond;
+                pokeSecond=pokeAux;
+            }
+        }if(pokeInit.attack == poke1.defense){
+            console.log(`${pokeSecond.name} tiene bastante defensa`);
+            console.log(`${pokeInit.name} hace el 10% de daño`);
+            
+            let realAttack=pokeInit.attack*.1;
+            pokeSecond.hp=pokeSecond.hp - realAttack;
+            if (pokeSecond.hp <= 0) {
+                console.log(`${pokeSecond.name} muere en este golpe`)
+            }else{
+                console.log(`${pokeSecond.name} recibe golpe y queda con ${pokeSecond.hp} de vida`)
+                let pokeAux=pokeInit;
+                pokeInit=pokeSecond;
+                pokeSecond=pokeAux;
+            }
+        }
+    }
+
 }
 
 

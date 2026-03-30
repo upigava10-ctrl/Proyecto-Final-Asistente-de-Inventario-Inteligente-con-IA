@@ -148,6 +148,81 @@ input{
     }
 
 }
+/* APARTIR DE 600 SE APLICAN LOS SIGUIENTES CAMBIOS */
+@media(min-width: 600px){
+    #interactive{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 1rem;
+        margin-left: 10;
+    }
+    section{
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 50dvw;
+    }
+    .container{
+        justify-content: center;
+        flex-direction: row;
+        width: 50vw;
+        margin: 5px;
+    }
+    
+
+    #stat1, #stat11{
+        flex: 1 0 25%;
+    }
+    #stat2, #stat22{
+        flex: 1 1 100%;
+    }
+    #stat3, #stat33{
+        flex: 1 1 100%;
+    }
+    #stat4, #stat44{
+        flex: 1 1 100%;
+    }
+
+}
+/* APARTIR DE 900 SE APLICAN LOS SIGUIENTES CAMBIOS */
+@media(min-width: 900px){
+    #interactive{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 1rem;
+    }
+   
+    section{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        width: 50dvw;
+    }
+    
+    .container{
+        justify-content: center;
+        flex-direction: column;
+        width: 15vw;
+    }
+    
+
+    #stat1, #stat11{
+        flex: 2 1 100%;
+    }
+    #stat2, #stat22{
+        flex: 1 1 100%;
+    }
+    #stat3, #stat33{
+        flex: 1 1 100%;
+    }
+    #stat4, #stat44{
+        flex: 1 1 100%;
+    }
+
+}
 
 
 @keyframes mover {
