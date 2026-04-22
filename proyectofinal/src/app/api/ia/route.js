@@ -1,10 +1,13 @@
-import { postPromptOllama } from "./CallOllamaService";
+import { postPromptOllama } from "./CallOllama.js";
+import { promptProducto } from "./prompt.js";
 
-export const GET= async()=>{
+export const POST= async(req)=>{
 
 
     try {
-        const prompt="Genera un producto con base en la siguiente descripción Café artesanal orgánico Devuelve el resultado en formato JSON mínimo con nombre,descripcion precio";
+        const body = await req.json();
+        const prompt = promptProducto(body);
+
         const response=await postPromptOllama(prompt);
 
         console.log(response)

@@ -14,3 +14,10 @@ export const servicesUpdate=async (payload)=>{
     console.log(response)
     return response
 }
+
+export const verProductosGET=async ()=>{
+    const url=`${URL}obtenerProductos`
+    const response= await axios.get(url)
+    console.log(response.data.data)    
+    return response.data.data
+}
