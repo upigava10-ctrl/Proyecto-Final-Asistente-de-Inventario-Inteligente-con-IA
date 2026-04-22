@@ -2,6 +2,7 @@
 import {useRef, useState} from "react"
 import { servicesCrearProducto, servicesUpdate, verProductosGET } from "@/services/productoService";
 import { servicesOllama } from "@/services/ollamaService";
+import { promptProducto } from "../api/ia/prompt";
 
 export const Form =()=>{
     const nameRef= useRef();
@@ -47,12 +48,23 @@ export const Form =()=>{
         };
         
     const promptRef= useRef();
+    const [iaProductos, setIAProductos] = useState([]);
 
     const invocarOllama=async () => {
         const prompt = promptRef.current.value;
+        const promptCompleto= promptProducto(prompt);
         
-        const response=await servicesOllama(prompt);
-        console.log(response);
+        
+        const response=await servicesOllama(promptCompleto);
+
+        try {
+            const iaProducto = JSON.parse(response);
+            setIAProductos([iaProducto]);
+        } catch (error) {
+            console.error("Error parseando JSON:", error);
+            console.log(response);
+            alert("Intente otro Producto");
+        }
     };
 
     return(<>
@@ -76,8 +88,18 @@ export const Form =()=>{
                     ))}
                 </div>
                 
-                <input ref={promptRef} type="text" placeholder="PROMPT PRODUCTO"/>
-                <button onClick={invocarOllama}>Ideas con Ollama</button>
+                <div>
+                    <input ref={promptRef} type="text" placeholder="PROMPT PRODUCTO"/>
+                    <button onClick={invocarOllama}>Ideas con Ollama</button>
+
+                        {iaProductos.map((producto) => (
+                        <p key="1">
+                            {producto.nombre} - {producto.descripcion} - ${producto.precio} - {producto.categoria}
+                        </p>
+                    ))}
+                        
+                    
+                </div>
             </div>
         </>
     )

@@ -1,28 +1,33 @@
-export const promptProducto = ({ descripcion }) => {
+export const promptProducto = (prompt ) => {
 return `
 <ROLE>
-Debes responder UNICAMENTE con JSON valido.
-No agregues explicaciones ni texto adicional.
+You are an ecommerce product generator.
+Do not include explanations, notes, or any extra text.
+Do not use markdowns.
+
 </ROLE>
 
 <CONTEXT>
-tipo_salida: JSON
-campos_requeridos: nombre, descripcion, precio
-restricciones:
-- precio debe ser float
-- descripcion clara y breve
+output_type: JSON
+required_fields: nombre, descripcion, precio, categoria
+constraints:
+- precio must be a decimal number
+- descripcion must be clear and brief
+- ALL text values MUST be in Spanish
+- Fill all the fields.
 </CONTEXT>
 
 <FEATURE_REQUEST>
-Genera un producto basado en la siguiente descripcion:
-"${descripcion}"
+Generate a product based on the following description:
+"${prompt}"
 </FEATURE_REQUEST>
 
 <OUTPUT_FORMAT>
 {
   "nombre": "",
   "descripcion": "",
-  "precio": number
+  "precio": float,
+  "categoria": ""
 }
 </OUTPUT_FORMAT>
 `;

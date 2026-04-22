@@ -1,12 +1,12 @@
 import { postPromptOllama } from "./CallOllama.js";
-import { promptProducto } from "./prompt.js";
 
 export const POST= async(req)=>{
 
 
     try {
-        const body = await req.json();
-        const prompt = promptProducto(body);
+        const {prompt} = await req.json();
+
+        console.log(prompt);
 
         const response=await postPromptOllama(prompt);
 
