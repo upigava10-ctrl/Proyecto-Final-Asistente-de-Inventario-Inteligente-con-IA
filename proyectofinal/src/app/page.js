@@ -1,4 +1,3 @@
-import Image from "next/image";
 import styles from "./page.module.css";
 import { Form } from "./components/Form";
 
@@ -6,8 +5,8 @@ import { Form } from "./components/Form";
 export default function Home() {
   return (
     <>
-    <h1>GESTIONAR INVENTARIO</h1>
-    <Form></Form>
+    <h1>BIENVENIDO AL INVENTARIO</h1>
+    <h2>¿Qué desea realizar?</h2>
     
     </>
   );
