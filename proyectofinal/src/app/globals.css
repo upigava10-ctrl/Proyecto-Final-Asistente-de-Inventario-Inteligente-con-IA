@@ -80,3 +80,10 @@ header{
   border-radius: 20px;
 
 }
+.inicio{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-content: space-evenly;
+  height: 70dvh;  
+}

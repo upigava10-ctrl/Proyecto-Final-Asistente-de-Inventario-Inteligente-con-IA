@@ -17,6 +17,7 @@ export const Editor =()=>{
         const id =idRef.current.value;
         const response= await unProducto(id);
         setProductoEdit(response);
+        alert("Procesando")
     };
     const handlerUpdate=async ()=>{
         
@@ -28,6 +29,7 @@ export const Editor =()=>{
                 "categoria":categoryRef.current.value,
             }
             const response= await servicesUpdate(objectUpadatePayload);
+            alert("Actualizado")
         };
         
 

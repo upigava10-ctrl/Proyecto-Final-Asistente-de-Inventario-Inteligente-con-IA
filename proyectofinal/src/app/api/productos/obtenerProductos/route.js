@@ -5,6 +5,8 @@ export async function GET() {
         const {data, error}=await supabase
                                     .from('productos')
                                     .select('*')
+                                    .eq('status', 1);
+
         if (data) {
             return Response.json({
                 ok: true,

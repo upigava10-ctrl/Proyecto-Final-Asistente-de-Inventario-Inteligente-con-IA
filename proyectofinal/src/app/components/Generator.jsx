@@ -18,6 +18,7 @@ export const Generator =()=>{
         try {
             const iaProducto = JSON.parse(response);
             setIAProductos([iaProducto]);
+            alert("Procesando")
         } catch (error) {
             console.error("Error parseando JSON:", error);
             console.log(response);
@@ -42,6 +43,7 @@ export const Generator =()=>{
             "categoria":categoryRef.current.value,
         }
         const response=servicesCrearProducto(objectPayload);
+        alert("Registrado")
     };
     
         

@@ -20,7 +20,7 @@ export const List =()=>{
 
                     {productos.map((producto) => (
                         <div className="card" key={producto.id}>
-                            {producto.id} ::: {producto.nombre} ::: {producto.descripcion} ::: ${producto.precio} ::: {producto.categoria} ::: {producto.creando_en}
+                            {producto.id} ::: {producto.nombre} ::: {producto.descripcion} ::: ${producto.precio} ::: {producto.categoria} ::: {producto.creado_en}
                         </div>
                     ))}
 

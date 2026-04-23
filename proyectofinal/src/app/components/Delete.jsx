@@ -1,8 +1,7 @@
 "use client"
 import {useRef, useState} from "react"
-import { servicesCrearProducto, servicesUpdate, verProductosGET } from "@/services/productoService";
-import { servicesOllama } from "@/services/ollamaService";
-import { promptProducto } from "../api/ia/prompt";
+import {  servicesUpdate, unProducto } from "@/services/productoService";
+
 
 export const Delete =()=>{
 
@@ -14,14 +13,17 @@ export const Delete =()=>{
             const id =idRef.current.value;
             const response= await unProducto(id);
             setProductoEdit(response);
+            alert("Procesando")
         };
     
     const handlerUpdate=async ()=>{
         
         const objectUpadatePayload={
-                "bit_status":0
+                "id":idRef.current.value,
+                "status":"0"
             }
             const response= await servicesUpdate(objectUpadatePayload);
+            alert("Eliminado")
         };
         
     
@@ -30,8 +32,10 @@ export const Delete =()=>{
                 <input ref={idRef} type="number" placeholder="ID DEL PRODUCTO A ELIMINAR"/>
                 <button onClick={viewButton2}>Enviar</button>
 
-                <div className="card" key={productoEdit.id}>
-                    {productoEdit.id} ::: {productoEdit.nombre} ::: {productoEdit.descripcion} ::: ${productoEdit.precio} ::: {productoEdit.categoria} ::: {productoEdit.creando_en}
+            
+
+                <div className="card" key={productoEdit ? productoEdit.id:""}>
+                    {productoEdit ? `${productoEdit.nombre} :::  ${productoEdit.descripcion} ::: ${productoEdit.precio} ::: ${productoEdit.categoria} ::: ${productoEdit.creado_en} ::: Status: ${productoEdit.status}` : ""}
                 </div>
 
                 <button onClick={handlerUpdate}>Eliminar</button>
