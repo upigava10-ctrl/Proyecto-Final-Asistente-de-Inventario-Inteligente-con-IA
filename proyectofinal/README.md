@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+#  Asistente de Inventario Inteligente con IA
 
-## Getting Started
+Aplicación web para gestión de inventario con operaciones CRUD, integrando un modelo de lenguaje local (Ollama) que genera automáticamente nombre, descripción y precio sugerido a partir de una breve idea del producto.
 
-First, run the development server:
+# Descripción
+
+El proyecto permite a los usuarios registrar productos en un inventario de forma inteligente. A partir de una descripción corta:
+
+- Nombre del producto
+- Descripción breve
+- Precio sugerido
+
+El usuario puede editar la información generada antes de guardarla en la base de datos. La aplicación permite crear, leer, actualizar y eliminar productos (CRUD completo).
+
+# Tecnologías usadas
+
+| Tecnología      | Propósito                           |
+|-----------------|-------------------------------------|
+| React + Next.js | Frontend y API Routes (backend)     |
+| Supabase        | Base de datos (PostgreSQL)          |
+| Ollama          | Modelo de lenguaje local (LLM)      |
+| CSS             | Estilos y diseño responsive         |
+
+## 📦 Instalación y ejecución
+
+### Requisitos previos
+
+- Node.js (v18 o superior)
+- npm
+- Supabase cuenta y proyecto
+- Ollama instalado localmente (llama3.2:1b)
+
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+# Consideraciones
+> No tiene manejo de errores
+> El css esta sencillo y se agregaron en global.css
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
